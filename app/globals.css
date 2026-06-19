@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-white antialiased;
+  }
+
+  ::selection {
+    @apply bg-neon-cyan/30 text-white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.04] shadow-glass backdrop-blur-2xl;
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-500 hover:-translate-y-1 hover:border-neon-cyan/25 hover:bg-white/[0.06] hover:shadow-neon;
+  }
+
+  .glass-premium {
+    @apply rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-transparent shadow-glass backdrop-blur-3xl;
+  }
+
+  .neon-text {
+    @apply bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-purple bg-clip-text text-transparent;
+  }
+
+  .neon-text-gold {
+    @apply bg-gradient-to-r from-bsc-gold via-neon-cyan to-neon-purple bg-clip-text text-transparent;
+  }
+
+  .neon-border {
+    @apply border border-neon-cyan/25 shadow-neon;
+  }
+
+  .section-padding {
+    @apply px-4 py-20 sm:px-6 lg:px-8 lg:py-28;
+  }
+
+  .container-custom {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .section-eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 rounded-full border border-neon-cyan/20 bg-neon-cyan/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-neon-cyan;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-purple px-6 py-3.5 text-sm font-semibold text-void shadow-neon transition-all duration-300 hover:scale-[1.03] hover:shadow-neon-purple focus:outline-none focus:ring-2 focus:ring-neon-cyan/50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:border-neon-cyan/40 hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-neon-cyan/30;
+  }
+
+  .btn-bsc {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-bsc-gold to-bsc-gold-dark px-6 py-3.5 text-sm font-semibold text-void transition-all duration-300 hover:scale-[1.03] hover:brightness-110;
+  }
+
+  .stat-card {
+    @apply glass-panel p-5 sm:p-6;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(168, 85, 247, 0.2), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f0ff, #a855f7);
+  border-radius: 4px;
+}
